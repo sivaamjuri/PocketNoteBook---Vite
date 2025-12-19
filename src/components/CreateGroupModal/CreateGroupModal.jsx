@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
-import './CreateGroupModal.css';
+import React, { useState } from "react";
+import "./CreateGroupModal.css";
 
-const COLORS = ['#B38BFA', '#FF79F2', '#43E6FC', '#F19576', '#0047FF', '#6691FF'];
+const COLORS = [
+  "#6627d3ff",
+  "#21d9e6ff",
+  "#12ca1bc6",
+  "#F19576",
+  "#ec1e88ff",
+  "#6691FF",
+];
 
 function CreateGroupModal({ onClose, onCreateGroup }) {
-  const [groupName, setGroupName] = useState('');
-  const [selectedColor, setSelectedColor] = useState('');
+  const [groupName, setGroupName] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
 
   const handleCreate = () => {
     if (groupName.trim() && selectedColor) {
@@ -15,7 +22,7 @@ function CreateGroupModal({ onClose, onCreateGroup }) {
   };
 
   const handleOverlayClick = (e) => {
-    if (e.target.className === 'modal-overlay') {
+    if (e.target.className === "modal-overlay") {
       onClose();
     }
   };
@@ -24,7 +31,7 @@ function CreateGroupModal({ onClose, onCreateGroup }) {
     <div className="modal-overlay" onClick={handleOverlayClick}>
       <div className="modal-content">
         <h2>Create New group</h2>
-        
+
         <div className="form-group">
           <label>Group Name</label>
           <input
@@ -42,15 +49,17 @@ function CreateGroupModal({ onClose, onCreateGroup }) {
             {COLORS.map((color) => (
               <div
                 key={color}
-                className={`color-circle ${selectedColor === color ? 'selected' : ''}`}
-                style={{ backgroundColor: color }}
+                className={`color-circle ${
+                  selectedColor === color ? "selected" : ""
+                }`}
+                style={{ "--bg-color": color }}
                 onClick={() => setSelectedColor(color)}
               />
             ))}
           </div>
         </div>
 
-        <button 
+        <button
           className="create-btn"
           onClick={handleCreate}
           disabled={!groupName.trim() || !selectedColor}

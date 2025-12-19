@@ -1,12 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
-import './NotesView.css';
+import React, { useState, useRef, useEffect } from "react";
+import "./NotesList.css";
 
-function NotesView({ group, onAddNote, onBack }) {
-  const [noteText, setNoteText] = useState('');
+function NotesList({ group, onAddNote, onBack }) {
+  const [noteText, setNoteText] = useState("");
   const notesEndRef = useRef(null);
 
   const scrollToBottom = () => {
-    notesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    notesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -14,7 +14,7 @@ function NotesView({ group, onAddNote, onBack }) {
   }, [group.notes]);
 
   const getInitials = (name) => {
-    const words = name.trim().split(' ');
+    const words = name.trim().split(" ");
     if (words.length === 1) {
       return words[0].charAt(0).toUpperCase();
     }
@@ -24,7 +24,20 @@ function NotesView({ group, onAddNote, onBack }) {
   const formatDate = (date) => {
     const d = new Date(date);
     const day = d.getDate();
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
     const month = months[d.getMonth()];
     const year = d.getFullYear();
     return `${day} ${month} ${year}`;
@@ -33,8 +46,8 @@ function NotesView({ group, onAddNote, onBack }) {
   const formatTime = (date) => {
     const d = new Date(date);
     let hours = d.getHours();
-    const minutes = d.getMinutes().toString().padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const minutes = d.getMinutes().toString().padStart(2, "0");
+    const ampm = hours >= 12 ? "PM" : "AM";
     hours = hours % 12;
     hours = hours ? hours : 12;
     return `${hours}:${minutes} ${ampm}`;
@@ -43,12 +56,12 @@ function NotesView({ group, onAddNote, onBack }) {
   const handleSubmit = () => {
     if (noteText.trim()) {
       onAddNote(group.id, noteText);
-      setNoteText('');
+      setNoteText("");
     }
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();
     }
@@ -57,14 +70,16 @@ function NotesView({ group, onAddNote, onBack }) {
   return (
     <div className="notes-view">
       <div className="notes-header">
-        <button className="back-btn" onClick={onBack}>←</button>
-        <div 
+        <div
           className="notes-header-avatar"
-          style={{ backgroundColor: group.color }}
+          style={{ "--bg-color": group.color }}
         >
           {getInitials(group.name)}
         </div>
         <h2>{group.name}</h2>
+        <button className="close-btn" onClick={onBack}>
+          ✕
+        </button>
       </div>
 
       <div className="notes-content">
@@ -88,7 +103,7 @@ function NotesView({ group, onAddNote, onBack }) {
           onChange={(e) => setNoteText(e.target.value)}
           onKeyPress={handleKeyPress}
         />
-        <button 
+        <button
           className="send-btn"
           onClick={handleSubmit}
           disabled={!noteText.trim()}
@@ -100,4 +115,4 @@ function NotesView({ group, onAddNote, onBack }) {
   );
 }
 
-export default NotesView;
+export default NotesList;

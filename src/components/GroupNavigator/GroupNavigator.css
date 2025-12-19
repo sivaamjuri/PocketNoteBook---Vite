@@ -30,29 +30,11 @@
   padding: 10px 0;
 }
 
-.groups-list::-webkit-scrollbar {
-  width: 8px;
-}
-
-.groups-list::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.groups-list::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
-}
-
-.groups-list::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
 .group-item {
   display: flex;
   align-items: center;
   padding: 15px 30px;
   cursor: pointer;
-  transition: background-color 0.2s;
   border-radius: 10px;
   margin-left: 5px;
   margin-right: 5px;
@@ -79,6 +61,7 @@
   color: #FFFFFF;
   margin-right: 15px;
   flex-shrink: 0;
+  background-color: var(--bg-color);
 }
 
 .group-name {
@@ -98,6 +81,12 @@
   height: 60px;
   border-radius: 50%;
   background-color: #001F8B;
+  color: #FFFFFF;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 100;
+}
   color: #FFFFFF;
   font-size: 36px;
   border: none;

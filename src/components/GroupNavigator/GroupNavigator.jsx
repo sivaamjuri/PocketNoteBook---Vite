@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import './Sidebar.css';
-import CreateGroupModal from '../CreateGroupModal/CreateGroupModal';
+import React, { useState } from "react";
+import "./GroupNavigator.css";
+import CreateGroupModal from "../CreateGroupModal/CreateGroupModal.jsx";
 
-function Sidebar({ groups, selectedGroup, onGroupSelect, onAddGroup }) {
+function GroupNavigator({ groups, selectedGroup, onGroupSelect, onAddGroup }) {
   const [showModal, setShowModal] = useState(false);
 
   const getInitials = (name) => {
-    const words = name.trim().split(' ');
+    const words = name.trim().split(" ");
     if (words.length === 1) {
       return words[0].charAt(0).toUpperCase();
     }
@@ -18,18 +18,17 @@ function Sidebar({ groups, selectedGroup, onGroupSelect, onAddGroup }) {
       <div className="sidebar-header">
         <h1>Pocket Notes</h1>
       </div>
-      
+
       <div className="groups-list">
         {groups.map((group) => (
           <div
             key={group.id}
-            className={`group-item ${selectedGroup?.id === group.id ? 'active' : ''}`}
+            className={`group-item ${
+              selectedGroup?.id === group.id ? "active" : ""
+            }`}
             onClick={() => onGroupSelect(group)}
           >
-            <div 
-              className="group-avatar"
-              style={{ backgroundColor: group.color }}
-            >
+            <div className="group-avatar" style={{ "--bg-color": group.color }}>
               {getInitials(group.name)}
             </div>
             <div className="group-name">{group.name}</div>
@@ -37,10 +36,7 @@ function Sidebar({ groups, selectedGroup, onGroupSelect, onAddGroup }) {
         ))}
       </div>
 
-      <button 
-        className="add-group-btn"
-        onClick={() => setShowModal(true)}
-      >
+      <button className="add-group-btn" onClick={() => setShowModal(true)}>
         +
       </button>
 
@@ -54,4 +50,4 @@ function Sidebar({ groups, selectedGroup, onGroupSelect, onAddGroup }) {
   );
 }
 
-export default Sidebar;
+export default GroupNavigator;
